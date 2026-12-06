@@ -1,16 +1,71 @@
-# 简介
+# Mercury 前端
 
-面向多游戏玩家的日程聚合与提醒平台。目标用户同时游玩多款手游，难以逐一关注各游戏官方公告，容易错失签到、限时活动等关键节点。
+面向多游戏玩家的日程聚合工具：把「每日签到 / 长期目标」和「游戏官方活动」放进同一个待办列表，活动到期自动归档。
 
-该仓库为React前端仓库。
+后端仓库：[BLACKPer1847/Mercury](https://github.com/BLACKPer1847/Mercury)
 
-本项目分为两个阶段：
+## 功能
 
-第一阶段（MVP）<span style="color:green">（进行中）</span>：搭建通用任务管理框架，支持用户手动添加每日/长期待办，验证核心交互流程。
+- 待办：每日任务与长期任务，支持截止日期、星标、状态流转、排序与分页
+- 活动模板：管理员维护活动（游戏、起止日期、是否每天重置），用户一键接取生成待办
+- 活动广场：按游戏折叠分组，可看近 30 天已结束的活动，已接取的可取消
+- 公告导入：管理员粘贴公告正文或 B 站链接，解析成草稿活动后批量发布
+- 账号：注册登录、JWT、管理员入口（`is_admin`）
 
-第二阶段<span style="color:red">（规划中）</span>：引入爬虫模块，自动从各游戏社媒/公告页抓取更新信息，通过关键词匹配提取活动事件，并汇入管理端事件模板；同时在前端Dashboard集成日历视图，直观展示待办的时间分布。
+## 技术栈
 
+| 用途 | 选型 |
+| --- | --- |
+| 框架 | React 19 + Vite 8 |
+| 路由 | react-router |
+| UI | react-bootstrap + bootstrap-icons |
+| 样式 | CSS Modules |
+| 日期选择 | react-datepicker |
+| 测试 | vitest |
+| 静态检查 | oxlint |
 
-#### 目前后端已搭建完Mysql和登录/任务api以供测试。
+## 目录
 
-访问 http://110.40.147.211/ 进行测试
+```
+src/
+  api/client.js        请求封装与各模块接口
+  component/           通用组件（表单、弹窗、列表项、巡检卡片等）
+  pages/               页面（Dashboard / TaskManage / TaskEdit / EventPlaza / AdminEvents / 登录注册）
+  utils/date.js        本地时区日期解析与倒计时
+  App.jsx              路由与守卫
+```
+
+## 本地开发
+
+需要 Node 22+（Vite 8 与 `@rolldown/plugin-babel` 的要求）。
+
+```bash
+npm ci
+npm run dev        # http://localhost:5173
+```
+
+开发服务器把 `/api` 代理到 `vite.config.js` 里的 `target`。想连本地后端时把它临时改成 `http://127.0.0.1:5000`，提交前记得改回线上地址。
+
+## 常用命令
+
+```bash
+npm run dev      # 开发服务器
+npm run build    # 产物输出到 dist/
+npm run preview  # 预览构建产物
+npm run lint     # oxlint
+npm test         # vitest 单测（纯逻辑，不渲染组件）
+```
+
+## 构建与部署
+
+线上是 Nginx 直接托管 `dist/`，接口由 Gunicorn 提供，构建只需要 Node，不参与运行时。
+
+```bash
+npm ci && npm run build
+# 把 dist/ 同步到服务器 /var/www/mercury
+```
+
+## 说明
+
+- 日期一律按浏览器本地时区解析，后端存 `DATE`，不含时间，避免跨时区偏移一天。
+- 活动派生出来的待办不允许改时间与类型，只能改标题、描述、状态、星标。
