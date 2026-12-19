@@ -15,7 +15,7 @@ import { templateApi } from '../api/client';
 /*
  * 活动广场：只展示管理员已发布（published）的活动。
  * 列表第一层是游戏，点开才展开该游戏的活动；
- * 「添加为待办」与「活动详情」本版先占位，取消接取已可用。
+ * 「添加为待办」与「取消接取」已可用，「活动详情」本版先占位。
  */
 const PAGE_LIMIT = 200;
 
@@ -40,16 +40,20 @@ export default function EventPlaza() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
   const [showExpired, setShowExpired] = useState(false);
   const [expandedGames, setExpandedGames] = useState([]);
+  const [claimingId, setClaimingId] = useState(null);
   const [cancelTarget, setCancelTarget] = useState(null);
   const [cancelling, setCancelling] = useState(false);
 
   const today = todayString();
 
-  const fetchTemplates = async () => {
-    setLoading(true);
-    setError('');
+  const fetchTemplates = async ({ silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true);
+      setError('');
+    }
     try {
       const params = { limit: PAGE_LIMIT };
       if (showExpired) params.include_expired = '1';
@@ -58,7 +62,7 @@ export default function EventPlaza() {
     } catch (err) {
       setError(err.message);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
@@ -84,10 +88,28 @@ export default function EventPlaza() {
     );
   };
 
+  const handleClaim = async (template) => {
+    if (claimingId !== null) return;
+    setError('');
+    setMessage('');
+    setClaimingId(template.id);
+    try {
+      await templateApi.claim(template.id);
+      setMessage(`已将「${template.title}」添加为待办`);
+      await fetchTemplates({ silent: true });
+    } catch (err) {
+      setError(err.message);
+      await fetchTemplates({ silent: true });
+    } finally {
+      setClaimingId(null);
+    }
+  };
+
   const handleCancelClaim = async () => {
     if (!cancelTarget) return;
     setCancelling(true);
     setError('');
+    setMessage('');
     try {
       await templateApi.cancelClaim(cancelTarget.id);
       setCancelTarget(null);
@@ -129,6 +151,7 @@ export default function EventPlaza() {
           </div>
 
           {error && <Alert variant="danger">{error}</Alert>}
+          {message && <Alert variant="success" dismissible onClose={() => setMessage('')}>{message}</Alert>}
 
           {loading ? (
             <div className="text-center py-5">
@@ -186,10 +209,11 @@ export default function EventPlaza() {
                                 <Button
                                   size="sm"
                                   variant="success"
-                                  disabled
-                                  title="功能开发中"
+                                  disabled={expired || claimingId !== null}
+                                  title={expired ? '活动已结束' : undefined}
+                                  onClick={() => handleClaim(template)}
                                 >
-                                  添加为待办
+                                  {claimingId === template.id ? '添加中...' : '添加为待办'}
                                 </Button>
                               )}
                               <Button
