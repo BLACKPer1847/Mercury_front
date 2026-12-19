@@ -57,15 +57,16 @@
 
 }
 
-/*未开发的日历部分*/
+/* 活动日历区域 */
 .calender-container{
 	display: flex;
 	width: 50vw;
 	height: 100%;
-	background-color: rgba(255, 0, 0, 0.404);
-	align-items: center;
-	justify-content: center;
-	padding: 50px;
+	align-items: stretch;
+	justify-content: stretch;
+	padding: 16px;
+	box-sizing: border-box;
+	overflow: hidden;
 }
 
 

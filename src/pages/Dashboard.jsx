@@ -15,6 +15,7 @@ import TaskList from '../component/TaskList';
 import TaskModal from '../component/TaskModal';
 import ConfirmModal from '../component/ConfirmModal';
 import PageHeader from '../component/PageHeader';
+import EventCalendar from './EventCalendar';
 
 // 长期任务在首页只预览前几条（完整列表在「管理待办」页）
 const LONGTERM_PREVIEW_LIMIT = 5;
@@ -187,11 +188,9 @@ function DashBoard() {
 
         {/* 页面主体 */}
         <div className={styles['main-container']}>
-          {/* 左侧日历区域 */}
+          {/* 左侧活动日历区域 */}
           <div className={styles['calender-container']}>
-            <Alert variant='secondary'>
-              日历功能在初版不会涉及，此处是留待开发区域
-            </Alert>
+            <EventCalendar onClaimTemplate={handleClaimTemplate} />
           </div>
 
           {/* 右侧任务列表区域 */}

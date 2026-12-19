@@ -1,0 +1,309 @@
+.eventCalendar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #111827;
+  line-height: 1.3;
+}
+
+.subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.gameSelect {
+  width: 180px;
+  flex-shrink: 0;
+}
+
+.error {
+  flex-shrink: 0;
+  margin-bottom: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+.loading,
+.empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 160px;
+  color: #6b7280;
+  font-size: 14px;
+  text-align: center;
+}
+
+.calendarWrapper {
+  flex: 0 0 360px;
+  height: 360px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+
+.toolbarTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.toolbarButtons {
+  display: flex;
+  gap: 4px;
+}
+
+.toolbarButtons button {
+  padding: 2px 8px;
+  font-size: 12px;
+}
+
+.dateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  min-height: 20px;
+}
+
+.dateButton {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.dateButton:hover {
+  color: #0d6efd;
+  text-decoration: underline;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: #f59e0b;
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.markerDot {
+  width: 6px;
+  height: 6px;
+}
+
+.markerCount {
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  font-size: 10px;
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.listCount {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.activityList {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+}
+
+.listEmpty {
+  padding: 16px 0;
+  color: #9ca3af;
+  font-size: 13px;
+  text-align: center;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.itemSelected {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.itemMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.itemTitle {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1d4ed8;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.itemTitle:hover {
+  text-decoration: underline;
+}
+
+.itemMeta {
+  color: #6b7280;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- react-big-calendar 样式覆盖 ---------- */
+
+.calendarWrapper :global(.rbc-calendar) {
+  height: 100%;
+  font-family: inherit;
+}
+
+.calendarWrapper :global(.rbc-month-view) {
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.calendarWrapper :global(.rbc-month-header) {
+  background: #f8fafc;
+}
+
+.calendarWrapper :global(.rbc-header) {
+  padding: 4px 0;
+  border-bottom: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.calendarWrapper :global(.rbc-month-row) {
+  flex: 1 0 0;
+  min-height: 48px;
+}
+
+.calendarWrapper :global(.rbc-date-cell) {
+  padding: 3px 5px 0 0;
+  font-size: 12px;
+}
+
+.calendarWrapper :global(.rbc-day-bg) {
+  border-color: #eef0f3;
+}
+
+.calendarWrapper :global(.rbc-day-bg).coveredDay {
+  background: #fff7e6;
+}
+
+.calendarWrapper :global(.rbc-day-bg).selectedDay {
+  background: #dbeafe;
+  box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+.calendarWrapper :global(.rbc-off-range-bg) {
+  background: #f8fafc;
+}
+
+.calendarWrapper :global(.rbc-today) {
+  background: #eef6ff;
+}
+
+.calendarWrapper :global(.rbc-event) {
+  min-height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.calendarWrapper :global(.rbc-event-content) {
+  display: none;
+}
+
+.calendarWrapper :global(.rbc-event).rangeEvent {
+  background: #f59e0b;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.35);
+}
+
+.calendarWrapper :global(.rbc-event.rbc-selected) {
+  background: #d97706;
+}
+
+.calendarWrapper :global(.rbc-row-segment) {
+  padding: 0 2px 1px;
+}
+
+.calendarWrapper :global(.rbc-row-content) {
+  min-height: 0;
+}
