@@ -10,6 +10,7 @@ import AdminEvents from './pages/AdminEvents'
 import EventPlaza from './pages/EventPlaza'
 import ProtectedRoute from './component/ProtectedRoute'
 import AdminRoute from './component/AdminRoute'
+import Footer from './component/Footer'
 // Bootstrap CSS
 import 'bootstrap/dist/css/bootstrap.min.css';
 // Icon from bootstrap
@@ -74,6 +75,7 @@ function App() {
           }
         />
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }
