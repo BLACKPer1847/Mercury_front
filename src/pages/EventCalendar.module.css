@@ -16,10 +16,15 @@
 
 .header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-shrink: 0;
+}
+
+.headerInfo {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .title {
@@ -27,17 +32,23 @@
   font-weight: 800;
   color: #111827;
   line-height: 1.3;
+  white-space: nowrap;
 }
 
 .subtitle {
   margin-top: 2px;
   font-size: 12px;
   color: #6b7280;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.gameSelect {
+/* 提高优先级，避免 Bootstrap 的 .form-select { width: 100% } 把标题区挤成竖排 */
+.header .gameSelect {
   width: 180px;
-  flex-shrink: 0;
+  max-width: 180px;
+  flex: 0 0 180px;
 }
 
 .error {
@@ -181,11 +192,21 @@
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   background: #fff;
+  cursor: pointer;
+}
+
+.item:hover {
+  border-color: #93c5fd;
+}
+
+.item:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 1px;
 }
 
 .itemSelected {
-  border-color: #f59e0b;
-  background: #fffbeb;
+  border-color: #3b82f6;
+  background: #eff6ff;
 }
 
 .itemMain {
@@ -196,21 +217,22 @@
 }
 
 .itemTitle {
+  display: block;
   max-width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #1d4ed8;
+  color: #2563eb;
   font-size: 14px;
   font-weight: 600;
   text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.itemTitle:hover {
+.item:hover .itemTitle {
   text-decoration: underline;
 }
 
@@ -263,7 +285,7 @@
 }
 
 .calendarWrapper :global(.rbc-day-bg).coveredDay {
-  background: #fff7e6;
+  background: #eff6ff;
 }
 
 .calendarWrapper :global(.rbc-day-bg).selectedDay {
@@ -292,12 +314,12 @@
 }
 
 .calendarWrapper :global(.rbc-event).rangeEvent {
-  background: #f59e0b;
-  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.35);
+  background: #3b82f6;
+  box-shadow: 0 1px 3px rgba(59, 130, 246, 0.35);
 }
 
 .calendarWrapper :global(.rbc-event.rbc-selected) {
-  background: #d97706;
+  background: #1d4ed8;
 }
 
 .calendarWrapper :global(.rbc-row-segment) {

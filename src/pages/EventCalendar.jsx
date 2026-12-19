@@ -238,7 +238,7 @@ function EventCalendar({ onClaimTemplate }) {
   return (
     <div className={styles.eventCalendar}>
       <div className={styles.header}>
-        <div>
+        <div className={styles.headerInfo}>
           <div className={styles.title}>活动日历</div>
           <div className={styles.subtitle}>选择游戏查看活动区间</div>
         </div>
@@ -309,23 +309,34 @@ function EventCalendar({ onClaimTemplate }) {
                 <div
                   key={template.id}
                   className={`${styles.item} ${selected ? styles.itemSelected : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => handleSelectTemplate(template)}
+                  onKeyDown={(event) => {
+                    if (event.target !== event.currentTarget) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      handleSelectTemplate(template);
+                    }
+                  }}
                 >
                   <div className={styles.itemMain}>
-                    <button
-                      type="button"
+                    <span
                       className={styles.itemTitle}
-                      onClick={() => handleSelectTemplate(template)}
                       title={template.title}
                     >
                       {template.title}
-                    </button>
+                    </span>
                     <span className={styles.itemMeta}>{formatRange(template)}</span>
                   </div>
                   <Button
                     size="sm"
                     variant={template.claimed ? 'secondary' : 'primary'}
                     disabled={template.claimed || claimingId !== null}
-                    onClick={() => handleClaim(template)}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleClaim(template);
+                    }}
                   >
                     {template.claimed ? '已接取' : claimingId === template.id ? '添加中...' : '添加为待办'}
                   </Button>
