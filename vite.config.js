@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://110.40.147.211',
+        target: 'https://black-mercury.cn',
         changeOrigin: true,
       }
     }
