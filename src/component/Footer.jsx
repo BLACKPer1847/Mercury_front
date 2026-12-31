@@ -1,8 +1,10 @@
 import styles from './Footer.module.css';
 
-// 备案号：ICP 已通过，公安联网备案尚未完成，先留位置
-const ICP_NUMBER = '沪ICP备2026070078号';
-const POLICE_RECORD = '待申请';
+// 备案信息
+const ICP_NUMBER = '沪ICP备2026070078号-1';
+const POLICE_RECORD = '沪公网安备31010902101819号';
+const POLICE_RECORD_URL =
+  'https://beian.mps.gov.cn/#/query/webSearch?code=31010902101819';
 
 function Footer() {
   return (
@@ -15,7 +17,13 @@ function Footer() {
         {ICP_NUMBER}
       </a>
       <span className={styles.divider}>|</span>
-      <span>公安备案号：{POLICE_RECORD}</span>
+      <a
+        href={POLICE_RECORD_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {POLICE_RECORD}
+      </a>
     </footer>
   );
 }
